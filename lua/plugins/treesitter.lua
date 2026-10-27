@@ -5,7 +5,7 @@ return {
   build = ":TSUpdate",
   config = function()
     local parsers =
-      { "lua", "vim", "vimdoc", "query", "html", "regex", "bash", "rust", "typescript", "tsx", "javascript", "sql", "elixir", "heex", "eex" }
+      { "lua", "vim", "vimdoc", "query", "html", "regex", "bash", "rust", "typescript", "tsx", "javascript", "sql", "elixir", "heex", "eex", "tlaplus" }
 
     -- the main branch shells out to the tree-sitter CLI to build parsers; without it
     -- installs fail silently and stale parsers get paired with newer queries
@@ -19,6 +19,8 @@ return {
     end
 
     -- indent is skipped for sql: its treesitter indent query is unreliable, fall back to vim's built-in indent
+    -- tla has no treesitter indent query, so it also keeps vim's built-in indent
+    local no_ts_indent = { tla = true }
     local filetypes = {
       lua = "lua",
       vim = "vim",
@@ -34,6 +36,7 @@ return {
       elixir = "elixir",
       heex = "heex",
       eex = "eex",
+      tla = "tlaplus",
     }
 
     vim.api.nvim_create_autocmd("FileType", {
@@ -41,7 +44,7 @@ return {
       callback = function(args)
         local lang = filetypes[vim.bo[args.buf].filetype]
         vim.treesitter.start(args.buf, lang or nil)
-        if lang ~= false then
+        if lang ~= false and not no_ts_indent[vim.bo[args.buf].filetype] then
           vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
         end
       end,
