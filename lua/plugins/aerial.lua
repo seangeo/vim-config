@@ -13,6 +13,17 @@ return {
     lsp = {
       priority = { expert = 20 },
     },
+    -- TLA+: headings (comments marked bold, see lua/tlaplus_aerial.lua) are Namespace symbols.
+    filter_kind = {
+      ["_"] = { "Class", "Constructor", "Enum", "Function", "Interface", "Module", "Method", "Struct" },
+      tla = { "Module", "Function", "Namespace" },
+    },
+    post_parse_symbol = function(bufnr, item, ctx)
+      return require("tlaplus_aerial").post_parse_symbol(bufnr, item, ctx)
+    end,
+    post_add_all_symbols = function(bufnr, items, ctx)
+      return require("tlaplus_aerial").post_add_all_symbols(bufnr, items, ctx)
+    end,
     layout = {
       default_direction = "right",
       min_width = 30,
