@@ -8,7 +8,6 @@
 - [x] Explorer
 - [x] LSP
 - [x] Snippets
-- [x] Trouble
 - [x] Testing
 - [x] Git
 - [x] Noice

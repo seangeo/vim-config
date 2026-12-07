@@ -152,7 +152,7 @@ function M.buffer_picker()
 end
 
 -- Select the quickfix list when a command fills it (:grep, :make, a failed
--- Neotest run) or when the quickfix window opens (Telescope, Trouble).
+-- Neotest run) or when the quickfix window opens (Telescope).
 local group = vim.api.nvim_create_augroup("knobs_quickfix", {})
 
 -- The commands that fill a location list start with "l". Skip them.

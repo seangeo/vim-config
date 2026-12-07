@@ -41,15 +41,15 @@ vim.keymap.set("n", "<leader>rj", function()
   vim.cmd.RustLsp('joinLines')
 end, { silent = true, buffer = bufnr, desc = "Join lines" })
 
--- Enhanced error viewing
+-- List the diagnostics of the current buffer in the location list
 vim.keymap.set("n", "<leader>re", function()
-  require("trouble").toggle("diagnostics", { filter = { buf = 0 } })
-end, { silent = true, buffer = bufnr, desc = "Rust errors (Trouble)" })
+  vim.diagnostic.setloclist()
+end, { silent = true, buffer = bufnr, desc = "Buffer errors (location list)" })
 
--- View all project errors
+-- List all project diagnostics in the quickfix list
 vim.keymap.set("n", "<leader>rE", function()
-  require("trouble").toggle("diagnostics")
-end, { silent = true, buffer = bufnr, desc = "All project errors" })
+  vim.diagnostic.setqflist()
+end, { silent = true, buffer = bufnr, desc = "All project errors (quickfix)" })
 
 -- Enhanced hover for error explanations
 vim.keymap.set("n", "<leader>rh", function()
