@@ -60,6 +60,18 @@ return {
       vim.keymap.set("n", "<leader>gd", "<cmd>DiffviewOpen<cr>", { desc = "Diffview: working tree" })
       vim.keymap.set("n", "<leader>gh", "<cmd>DiffviewFileHistory %<cr>", { desc = "Diffview: file history" })
       vim.keymap.set("n", "<leader>gq", "<cmd>DiffviewClose<cr>", { desc = "Diffview: close" })
+
+      -- List the hunks of every modified file in the quickfix list, select
+      -- the knob's quickfix list and jump to the first hunk. Gitsigns opens no
+      -- window. Gitsigns fires no quickfix event, so the knob list is set here.
+      vim.keymap.set("n", "<leader>gQ", function()
+        require("gitsigns").setqflist("all", { open = false }, function()
+          vim.schedule(function()
+            require("knobs").select("quickfix")
+            pcall(vim.cmd, "cfirst")
+          end)
+        end)
+      end, { desc = "Hunks in all modified files (quickfix)" })
     end,
   },
   "tpope/vim-fugitive"

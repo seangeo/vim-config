@@ -131,6 +131,11 @@ function M.cycle()
   vim.cmd("redrawstatus")
 end
 
+-- Select a list by name. Do nothing for an unknown name.
+function M.select(name)
+  select_list(name)
+end
+
 -- Return the name of the active list for the statusline.
 function M.current()
   return "󰓏 " .. lists[active].name
