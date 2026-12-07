@@ -19,6 +19,14 @@ local mappings = {
   ["—"] = { "n", ":resize -5<CR>", { silent = true }},
   ["≠"] = { "n", "<C-W>=", { silent = true }},
   ["\\\\"] = { "n", ":nohlsearch<CR>", { desc = "Remove search highlighting", silent = true }},
+
+  -- Keychron Q11 knobs. See lua/knobs.lua.
+  ["<F16>"] = { "n", function() require("knobs").step(-1) end, { desc = "Knob: previous list item" } },
+  ["<F17>"] = { "n", function() require("knobs").step(1) end, { desc = "Knob: next list item" } },
+  ["<M-C-S-E>"] = { "n", function() require("knobs").cycle() end, { desc = "Knob: select next list" } },
+  ["<F18>"] = { "n", function() require("knobs").buffer(-1) end, { desc = "Knob: previous buffer" } },
+  ["<F19>"] = { "n", function() require("knobs").buffer(1) end, { desc = "Knob: next buffer" } },
+  ["<M-C-S-D>"] = { "n", function() require("knobs").buffer_picker() end, { desc = "Knob: buffer picker" } },
 }
 
 local function map(mode, key, result, opts)
