@@ -109,6 +109,13 @@ local function save_active()
   pcall(vim.fn.writefile, { lists[active].name }, state_file)
 end
 
+-- Rebuild the statusline now. Lualine caches the statusline string and
+-- rebuilds it on a timer of up to 100 ms. The command "redrawstatus" draws
+-- the cached string, so the new list name appears late.
+local function refresh_statusline()
+  require("lualine").refresh({ place = { "statusline" } })
+end
+
 local function select_list(name)
   for i, list in ipairs(lists) do
     if list.name == name then
@@ -116,7 +123,7 @@ local function select_list(name)
     end
   end
   save_active()
-  vim.cmd("redrawstatus")
+  refresh_statusline()
 end
 
 -- Move one item in the active list. The direction is 1 (next) or -1 (previous).
@@ -128,7 +135,7 @@ end
 function M.cycle()
   active = active % #lists + 1
   save_active()
-  vim.cmd("redrawstatus")
+  refresh_statusline()
 end
 
 -- Select a list by name. Do nothing for an unknown name.
